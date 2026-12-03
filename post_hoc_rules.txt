@@ -1,0 +1,5 @@
+1. tools_available. If the tool is available by the end of November 2026 - TRUE, esle - FALSE. If multiple versions available and exaxt version not reported - FALSE. If not sure - NA
+2. tools_open_source. If a tool is an API for data acquisition - NA (example: Twitter API). If the tool is used for analysis and is open source - TRUE. If the tool is 
+not open source and used for analysis - FALSE. If the tool is beaond a paywall - FALSE. Else: NA. If not sure - NA
+3. repo_empty_not_accessible. If repo does not contain code but the paper stated otherwise - TRUE. If the repo is not available by the end of November 2026 - TRUE. Else: FALSE
+4. repo_readme_makes_sense. If the Readme guides the Readme does not help a user in any way with orientation in the repo/reproducing code - FALSE. Else: TRUE
