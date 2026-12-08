@@ -1,0 +1,865 @@
+{
+  "title": "WebSci reproducibility",
+  "description": "Full-text coding of WebSci proceedings papers (2022–): screening decision plus reproducibility variables for subtasks, models, and data sources. Codebook: Annotation Manual v2. Round 2 (artifact check) is a separate study.",
+  "layout": "wide",
+  "annotations_per_item": "all",
+  "review": {
+    "min_annotations": 3,
+    "ignore_fields": [
+      "notes",
+      "ml_note",
+      "model_note",
+      "source_note"
+    ]
+  },
+  "seed": 42,
+  "time_tracking": true,
+  "access_password": "a69bd3b625b0e2489f3dc9ecc3a73995c9fc26c0d353a16c",
+  "text_label": "Paper",
+  "context_label": "Abstract",
+  "instructions_html": "<p>Code one paper at a time from its <strong>full text</strong> (open it via the link next to the paper ID). Definitions live in the <strong>Annotation Manual v2</strong> — keep it open.</p><ol><li><strong>Screening:</strong> include the paper if it uses <em>machine learning OR a pre-trained (language) model</em> for data classification/analysis (both may apply). Purely descriptive studies without hypothesis testing and without ML/PLM use are excluded — give a short reason and you are done with the paper.</li><li><strong>Models:</strong> one entry per pre-trained model used, with the <em>most specific</em> name the authors give (e.g. <code>gpt-4o-2024-08-06</code> if stated, otherwise <code>GPT-4o</code>). Model family and open-weights status are derived later from the registry — never code them.</li><li><strong>Data sources:</strong> one entry per platform/origin of data. A paper combining Twitter and Wikipedia gets two entries.</li><li>Repository <em>content</em> questions (README, dependencies, …) belong to <strong>Round 2</strong> — here you only record whether a repo is linked and its URL.</li><li>Use the note fields liberally for edge cases; notes feed the codebook revisions and are ignored for agreement.</li></ol>",
+  "fields": [
+    {
+      "id": "included",
+      "type": "radio",
+      "label": "Screening: does the study use machine learning OR a pre-trained (language) model for data classification/analysis?",
+      "help": "Logical OR — both may apply. Purely descriptive studies without hypothesis testing and without ML/PLM use are excluded. Moreover, does the study use ML as a method/tool to answer CSS-related research questions rather than to improve or develop a machine learning method or framework? If not - exclude.",
+      "required": true,
+      "options": [
+        {
+          "value": "true",
+          "label": "Include — ML and/or pre-trained model is used"
+        },
+        {
+          "value": "false",
+          "label": "Exclude — no ML, no pre-trained model"
+        }
+      ]
+    },
+    {
+      "id": "exclusion_reason",
+      "type": "textarea",
+      "label": "Exclusion reason",
+      "help": "Short and factual, e.g. 'no ML/PLM, descriptive survey analysis only'. Reasons are clustered into 2–3 categories after screening.",
+      "required": true,
+      "show_if": {
+        "field": "included",
+        "equals": "false"
+      }
+    },
+    {
+      "id": "task_objective",
+      "type": "textarea",
+      "label": "Task objective (1–2 sentences)",
+      "help": "Paraphrase the paper's main research objective — do not copy the abstract verbatim.",
+      "required": true,
+      "show_if": {
+        "field": "included",
+        "equals": "true"
+      }
+    },
+    {
+      "id": "repo_linked",
+      "type": "radio",
+      "label": "Does the paper link a code repository of the authors' own code?",
+      "help": "Anywhere in the document: body, footnote, appendix, data-availability statement. Links to third-party tools do not count.",
+      "required": true,
+      "show_if": {
+        "field": "included",
+        "equals": "true"
+      },
+      "options": [
+        {
+          "value": "true",
+          "label": "Yes"
+        },
+        {
+          "value": "false",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "repo_link",
+      "type": "text",
+      "label": "Repository URL",
+      "help": "The main repository. Put additional repos in the notes field at the bottom.",
+      "placeholder": "https://github.com/…",
+      "required": true,
+      "show_if": {
+        "field": "repo_linked",
+        "equals": "true"
+      }
+    },
+    {"id": "code_reproducibility",
+     "label" : "Questions to code reproducibility",
+     "show_if": {
+        "field": "repo_linked",
+        "equals": "true"
+      },
+      "required": true,
+      "type": "group_list",
+    "fields":[
+  
+    {
+        "id": "os_reported",
+        "type": "radio",
+        "label": "Is the operating system used to produce code results reported?",
+        "required": true,
+     
+        "options": [
+          {
+            "value": "true",
+            "label": "Yes"
+          },
+          {
+            "value": "false",
+            "label": "No"
+          }
+        ]
+      },
+       {
+        "id": "language_version",
+        "type": "radio",
+        "label": "Is the exact version/s of the programming language/s used to produce code results reported? ",
+        "required": true,
+        "options": [
+          {
+            "value": "true",
+            "label": "Yes"
+          },
+          {
+            "value": "false",
+            "label": "No"
+          }
+        ]
+      },
+       {
+        "id": "software_dependecies",
+        "type": "radio",
+        "label": "Are the code dependecies reported?",
+        "required": true,
+        "options": [
+          {
+            "value": "true",
+            "label": "Yes"
+          },
+          {
+            "value": "false",
+            "label": "No"
+          }
+        ]
+      },
+       {
+        "id": "library_versions",
+        "type": "radio",
+        "label": "Are the exact versions of the code dependecies (libraries) reported?",
+        "required": true,
+        "options": [
+          {
+            "value": "true",
+            "label": "Yes"
+          },
+          {
+            "value": "false",
+            "label": "No"
+          }
+        ] } ] 
+    },
+  
+      {
+        "id": "annotation_study",
+        "label": "Does this study involve manual annotation by humans (labels created in this study)?",
+        "help": "Using an existing labelled dataset is No — those labels were not produced in this study.",
+        "required": true,
+        "type": "radio",
+        "show_if": {
+                    "field": "included",
+                    "equals": "true"
+                  },
+         "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+        ]
+    },
+        {
+          "id": "annotation_study_questions",
+          "help": "in a rare case when a paper includes several annotation studies: report all of them one by one",
+          "label": "Questions to the annotation study",
+          "required": true,
+          "item_label": "Annotation study",
+          "type": "group_list",
+          "show_if": {
+            "field": "annotation_study",
+            "equals": "true"
+          },
+        
+          "fields":[
+        
+        {
+          "id": "iaa_reported",
+          "type": "radio",
+          "label": "Is interannotator agreement reported for this annotation?",
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "iaa_metric",
+          "type": "text",
+          "label": "Which agreement metric was used to measure the inter-rater agreement?",
+          "placeholder": "e.g. Krippendorff's alpha",
+          "show_if": {
+            "field": "iaa_reported",
+            "equals": "true"
+          }
+        },
+          {
+          "id": "demograpchis_reported",
+          "type": "radio",
+          "label": "Is the demographics of the annotators reported?",
+          "options" : [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        
+        },
+         {
+          "id": "instructions_reported",
+          "type": "radio",
+          "label": "Are the annotation instructions reported?",
+          "options" : [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        
+        },
+        {
+          "id": "corpus_size_annotation",
+          "type": "text",
+          "label": "Corpus size processed in this annotation study (raw number as reported; 'NR' if not reported)",
+          "help": "Number of items (tweets, videos, users…). If only approximate ('about 2M tweets'), record 2000000 and flag it in the anotation note. Bucketing happens at analysis time.",
+          "placeholder": "e.g. 2000000 or NR",
+          "required": false
+        },
+        {
+          "id": "evaluation_size_annotation",
+          "type": "text",
+          "label": "Number of items used to evaluate the annotation study (raw number as reported, 'NR' if not reported)",
+          "help": "Human-validated sample. If evaluation uses the full corpus, repeat the number.",
+          "required": false
+        },
+               {
+          "id": "annotation_note",
+          "type": "textarea",
+          "label": "Annotation note (optional)",
+         "required": false,
+          "show_if": {
+            "field": "annotation_study",
+            "equals": "true"
+          }
+        }]},
+        
+        {
+          "id": "ml_approach",
+          "type": "checkbox",
+          "label": "Technical approach of this paper",
+          "required": true,
+          
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "classical_ml",
+              "label": "Classical ML — feature-based models trained from scratch (SVM, RF, …)"
+            },
+            {
+              "value": "finetuned_pretrained",
+              "label": "Fine-tuned pre-trained model — weights are updated (e.g. BERT fine-tuning)"
+            },
+            {
+              "value": "using_pretrained",
+              "label": "Utilizing pre-trained model — no weight updates (zero/few-shot LM(BERT-like)/LLM use)"
+            },
+            {
+              "value": "unsupervised_embeddings",
+              "label": "Unsupervised / embeddings (topic models, clustering, sentence embeddings)"
+            },
+            {
+              "value": "other",
+              "label": "Other (describe in the subtask note)"
+            }
+          ]
+        },
+  {
+      "id": "data_for_ml",
+      "type": "group_list",
+      "label": "Data used for ML",
+      "item_label": "Corpus for Machine Learning",
+      "help": "Some studies use multiple datasets to evaluate their machine learning approach. Please report corpus size and eval size for each of them",
+      "min_items": 0,
+      "show_if": {
+        "field": "included",
+        "equals": "true"
+      },
+      "fields": [
+        {
+          "id": "corpus_size_ml",
+          "type": "text",
+          "label": "Corpus size processed in this study (raw number as reported; 'NR' if not reported)",
+          "help": "Number of items (tweets, videos, users…). If only approximate ('about 2M tweets'), record 2000000 and flag it in the ML note. Bucketing happens at analysis time.",
+          "placeholder": "e.g. 48500 or NR",
+          "required": true
+        },
+        {
+          "id": "evaluation_size_ml",
+          "type": "text",
+          "label": "Number of items used to evaluate the model/tool ('NR' if not reported, NA if not applicable for the subtask)",
+          "help": "Test set. If evaluation uses the full corpus, repeat the number.",
+          "placeholder": "e.g. 1200, NR or NA.",
+          "required": true
+        }]},
+        {
+          "id": "hardware_reported",
+          "type": "radio",
+          "label": "Is the hardware configuration of the ML pipeline reported (GPU type, compute budget)?",
+          "required": true,
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            },
+            {
+              "value": "na",
+              "label": "NA — API-only study, no local compute"
+            }
+          ]
+        },
+        {
+          "id": "hp_tuning_reported",
+          "type": "radio",
+          "label": "Is the procedure for finding the hyperparameters described (grid search, defaults, manual tuning)?",
+          "help": "Temperature counts as a hyperparameter, so pure API studies can still be Yes/No. NA only if there is no tunable pipeline at all.",
+          "required": true,
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            },
+            {
+              "value": "na",
+              "label": "NA — no tunable pipeline"
+            }
+          ]
+        },
+        {
+          "id": "hp_values_reported",
+          "type": "radio",
+          "label": "Are ALL the hyperparameter values relevant for the reproduction of the study reported (epochs, batch size, learning rate, temperature…)?",
+          "help": "'All' means all values relevant to this specific pipeline — judge relative to the approach used.",
+          "required": true,
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            },
+            {
+              "value": "na",
+              "label": "NA — no tunable pipeline"
+            }
+          ]
+        },
+        {
+          "id": "eval_metrics_reported",
+          "type": "radio",
+          "label": "Are ALL the relevant performance metrics for all the ML approcahes in the study reported?",
+          "help": "'All' = the metrics a methods reviewer would demand for this task type (e.g. per-class F1 for imbalanced classification, not accuracy only).",
+          "required": true,
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          },
+          "options": [
+           {
+                          "value": "true",
+                          "label": "Yes"
+                        },
+                        {
+                          "value": "false",
+                          "label": "No"
+                        },
+                      {
+                        "value": "na",
+                        "label": "NA — no tunable pipeline"
+                      }]
+        },
+        {
+          "id": "prompting_used",
+          "type": "radio",
+          "label": "Does this study involve prompting a (large) language model?",
+          "required": true,
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "prompting_strategy",
+          "type": "radio",
+          "label": "Prompting strategy",
+          "help": "'Multiple' if several strategies are compared — name them in the note.",
+          "required": true,
+          "show_if": {
+            "field": "prompting_used",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "zero_shot",
+              "label": "Zero-shot"
+            },
+            {
+              "value": "few_shot",
+              "label": "Few-shot"
+            },
+            {
+              "value": "chain_of_thought",
+              "label": "Chain-of-thought"
+            },
+            {
+              "value": "rag",
+              "label": "RAG"
+            },
+            {
+              "value": "multiple",
+              "label": "Multiple strategies compared"
+            },
+            {
+              "value": "other",
+              "label": "Other (describe in the ML note)"
+            }
+          ]
+        },
+        {
+          "id": "prompt_tuning_reported",
+          "type": "radio",
+          "label": "Do the authors describe how they arrived at the final prompt (iterations, criteria, validation)?",
+          "required": true,
+          "show_if": {
+            "field": "prompting_used",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "prompting_literature_cited",
+          "type": "radio",
+          "label": "Is the prompt design grounded in cited prompting literature or guidelines?",
+          "required": true,
+          "show_if": {
+            "field": "prompting_used",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "fewshot_selection_reported",
+          "type": "radio",
+          "label": "Is the procedure for selecting few-shot examples described (random, curated, retrieved)?",
+          "required": true,
+          "show_if": {
+            "field": "prompting_used",
+            "equals": "few_shot"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "prompts_reported",
+          "type": "radio",
+          "label": "Were the full prompts made available?",
+          "required": true,
+          "show_if": {
+            "field": "prompting_used",
+            "equals": "true"
+          },
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            } ]
+        },
+        {
+          "id": "tool_used",
+          "type": "text",
+          "label": "Named off-the-shelf tool or service used in this study",
+          "help": "Only tools used for the analysis itself (Perspective API, LIWC, BERTopic as a service…), not general infrastructure like pandas or R. Accessibility is checked in Round 2.",
+          "placeholder": "e.g. Perspective API",
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          }
+        },
+        {
+          "id": "ml_note",
+          "type": "textarea",
+          "label": "ML note (optional)",
+          "show_if": {
+            "field": "included",
+            "equals": "true"
+          }
+        },
+        
+        {
+      "id": "models",
+      "type": "group_list",
+      "label": "Pre-trained models used",
+      "item_label": "Model",
+      "help": "One entry per pre-trained model, with the most specific name the authors give. Leave empty when the paper uses no pre-trained model (e.g. classical ML only). Model family and open-weights status are derived from the registry later — never code them.",
+      "min_items": 0,
+      "show_if": {
+        "field": "included",
+        "equals": "true"
+      },
+      "fields": [
+        {
+          "id": "model_name",
+          "type": "text",
+          "label": "Exact model name as reported",
+          "help": "Most specific form available: 'gpt-4o-2024-08-06' if given, otherwise 'GPT-4o'.",
+          "placeholder": "e.g. gpt-4o-2024-08-06",
+          "required": true
+        },
+        {
+          "id": "version_reported",
+          "type": "radio",
+          "label": "Do the authors report a version-level identifier (version number, checkpoint, or API date stamp)?",
+          "help": "'No' = only a family-level name is given; the paper is flagged for a later second look.",
+          "required": true,
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes — the exact model is identifiable"
+            },
+            {
+              "value": "false",
+              "label": "No — family-level name only"
+            }
+          ]
+        },
+        {
+          "id": "model_note",
+          "type": "textarea",
+          "label": "Model note (optional)"
+        }
+      ]
+    },
+    {
+      "id": "data_sources",
+      "type": "group_list",
+      "label": "Data sources",
+      "item_label": "Data source",
+      "help": "One entry per platform/origin of the data. A paper combining Twitter and Wikipedia gets two entries. Separate modalities get separate entries unless analysed jointly.",
+      "required": true,
+      "min_items": 1,
+      "show_if": {
+        "field": "included",
+        "equals": "true"
+      },
+      "fields": [
+        {
+          "id": "platform",
+          "type": "radio",
+          "label": "Platform / origin of the data",
+          "required": true,
+          "options": [
+            {
+              "value": "twitter_x",
+              "label": "Twitter/X"
+            },
+            {
+              "value": "reddit",
+              "label": "Reddit"
+            },
+            {
+              "value": "youtube",
+              "label": "YouTube"
+            },
+            {
+              "value": "facebook",
+              "label": "Facebook"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "tiktok",
+              "label": "TikTok"
+            },
+            {
+              "value": "telegram",
+              "label": "Telegram"
+            },
+            {
+              "value": "wikipedia",
+              "label": "Wikipedia"
+            },
+            {
+              "value": "news_web",
+              "label": "News / web articles"
+            },
+            {
+              "value": "web_crawl",
+              "label": "Web crawl"
+            },
+            {
+              "value": "survey_experiment",
+              "label": "Survey / experiment"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "id": "platform_other",
+          "type": "text",
+          "label": "Which platform?",
+          "required": true,
+          "show_if": {
+            "field": "platform",
+            "in": [
+              "other"
+            ]
+          },
+          "placeholder": "e.g. Weechat"
+        },
+        {
+          "id": "access_method",
+          "type": "radio",
+          "label": "How did the authors obtain the data?",
+          "required": true,
+          "options": [
+            {
+              "value": "official_api",
+              "label": "Official API"
+            },
+            {
+              "value": "unofficial_api",
+              "label": "Unofficial API"
+                      },
+            {
+              "value": "academic_api",
+              "label": "Academic API"
+            },
+            {
+              "value": "scraping",
+              "label": "Scraping"
+            },
+             {
+              "value": "existing_dataset",
+              "label": "Existing dataset"
+            },
+            {
+              "value": "data_donation",
+              "label": "Data donation"
+            },
+            {
+              "value": "not_reported",
+              "label": "Not reported"
+            },
+            {
+              "value": "other",
+              "label": "Other (note below)"
+            }
+          ]
+        },
+         {
+          "id": "access_method_other",
+          "type": "text",
+          "label": "Which dataset? / which other access method?",
+          "required": true,
+          "show_if": {
+            "field": "access_method",
+            "in": [
+              "other",
+              "existing_dataset"
+            ]
+          },
+          "placeholder": "e.g. the Pushshift Reddit dump"
+        },
+        {
+          "id": "data_type",
+          "type": "radio",
+          "label": "Modality of the data",
+          "help": "'Mixed' only when modalities are analysed jointly; otherwise create separate entries.",
+          "required": true,
+          "options": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "image",
+              "label": "Image"
+            },
+            {
+              "value": "video",
+              "label": "Video"
+            },
+            {
+              "value": "audio",
+              "label": "Audio"
+            },
+            {
+              "value": "network_graph",
+              "label": "Network / graph"
+            },
+            {
+              "value": "metadata",
+              "label": "Metadata"
+            },
+            {
+              "value": "mixed",
+              "label": "Mixed (jointly analysed)"
+            }
+          ]
+        },
+        {
+          "id": "data_shared",
+          "type": "radio",
+          "label": "Is the data from this source shared by the authors?",
+          "help": "This codes the paper's claim; whether it actually resolves is checked in Round 2.",
+          "required": true,
+          "options": [
+            {
+              "value": "true",
+              "label": "Yes, fully"
+            },
+            {
+              "value": "partial",
+              "label": "Partial — e.g. IDs only, rehydration required"
+            },
+            {
+              "value": "upon_request",
+              "label": "Upon request"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "source_note",
+          "type": "textarea",
+          "label": "Data source note (optional)"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "type": "textarea",
+      "label": "Paper-level notes: edge cases, doubts, anything to discuss (optional)"
+    }
+  ],
+  "allowed_emails": [
+    "michael.achmann@informatik.uni-regensburg.de",
+    "ivan.dranyshov@stud.uni-regensburg.de",
+    "katharina.schreiber@stud.uni-regensburg.de",
+    "Niklas.Donhauser@informatik.uni-regensburg.de"
+  ]
+}
