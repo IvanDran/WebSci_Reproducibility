@@ -11,6 +11,6 @@ tables/ contains LaTeX tables in a .pdf format
 
 agreement and analysis scripts can be found in the respective notebooks. For more informatio refer to the paper. 
 
-abstract_screenening_anonym.csv contains the abtract screening decisions
+abstract_screenening.csv contains the abtract screening decisions
 
-GOLDSTANDARD_ANONYM.csv is the main dataset
+GOLDSTANDARD.csv is the main dataset
