@@ -37,7 +37,7 @@ Operationalization of reproducibility and research reporting indicators, with re
 | Corpus size | Size of the annotated corpus | 53 annotation corpora; size values not in the summary table |
 | Evaluation size | Sample size for agreement assessment | 40 / 53 corpora (75%) |
 | Agreement reported | Reporting of inter-rater agreement | 36 / 52 (69%) |
-| Agreement metric | Metric used to quantify agreement | n/a |
+| Agreement metric | Metric used to quantify agreement | example: Cohen's Kappa |
 | Demographics reported | Reporting of annotator demographics | 6 / 52 (11%) |
 | Instructions reported | Reporting of annotation instructions | 9 / 52 (17%) |
 | **Code reproducibility** | | |
@@ -50,8 +50,8 @@ Operationalization of reproducibility and research reporting indicators, with re
 | **Data availability** | | |
 | Data source | Origin of the research data | 154 datasets in total |
 | Data availability | Full access, re-hydration, or on request | Shared fully + rehydration required: 50 / 154 (32.5%); shared fully: 30 / 154 (19.5%); shared upon request: 11 / 154 (7%) |
-| Access method | Data access method | n/a |
-| Data type | The type of data | n/a |
+| Access method | Data access method | official/unofficial API, existing dataset, scraping, NR, other |
+| Data type | The type of data | text, metadata, audio, video, mixed |
 | **Machine learning and LLMs** | | |
 | ML approach | Classical ML, fine-tuning, using pretrained models, unsupervised learning/embeddings, other | 172 subtasks: classical ML 32 (18.6%); fine-tuning 39 (22.7%); pretrained LM/LLM 64 (37.2%); unsupervised/embeddings 36 (20.9%); other 1 (0.6%) |
 | Corpus size | Size of the ML corpus | n/a |
@@ -71,4 +71,4 @@ Operationalization of reproducibility and research reporting indicators, with re
 | Tools open source\* | Availability of tool source code | 42 / 77 (51.2%) |
 
 \* Post-hoc variables excluded from the inter-rater agreement assessment.
-n/a: no result in the summary table.
+n/a: the result in non-binary/not interval. Refer to the table corpus sizes for the description of metric variables.
