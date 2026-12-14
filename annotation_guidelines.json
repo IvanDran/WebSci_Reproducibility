@@ -855,11 +855,5 @@
       "type": "textarea",
       "label": "Paper-level notes: edge cases, doubts, anything to discuss (optional)"
     }
-  ],
-  "allowed_emails": [
-    "michael.achmann@informatik.uni-regensburg.de",
-    "ivan.dranyshov@stud.uni-regensburg.de",
-    "katharina.schreiber@stud.uni-regensburg.de",
-    "Niklas.Donhauser@informatik.uni-regensburg.de"
   ]
 }
