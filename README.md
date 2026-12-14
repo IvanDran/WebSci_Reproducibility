@@ -28,7 +28,7 @@ We screened all WebSci papers from 2022 to 2026 and developed annotation guideli
 
 Our dataset includes 110 human-annotated observations across 32 reproducibility variables. The variables, their operationalization, and the results of our study are summarized in the following table.
 
-**Table 1.** Operationalization of reproducibility and research reporting indicators, with results (N papers analyzed = 110).
+Operationalization of reproducibility and research reporting indicators, with results (N papers analyzed = 110).
 
 | Variable | Operationalization | Results (n, % of base) |
 |---|---|---|
