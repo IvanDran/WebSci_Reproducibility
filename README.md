@@ -8,21 +8,19 @@ Computational social science (CSS) increasingly relies on machine learning, yet 
 
 ## Repository structure
 
-- `scripts/` contains the Jupyter notebooks for the agreement calculation and the descriptive analysis. To install the dependencies needed to run the notebooks:
-
-  ```bash
-  pip install -r requirements.txt
-  ```
-
+- `scripts/` contains the Jupyter notebooks for the agreement calculation and the descriptive analysis.
 - `plots/` contains the figures generated in the analysis scripts.
 - `tables/` contains the supplementary LaTeX tables in `.pdf` format.
 - `data/` contains the main dataset, `GOLDSTANDARD.csv`, as well as `abstract_screening.csv` with the abstract screening decisions.
+- `annotation_guidelines_nad_rules/` contain annotation guidelines as well as rules for the post-hoc variable coding.
 
 ## Review of the WebSci papers
 
 We screened all WebSci papers from 2022 to 2026 and developed annotation guidelines for the review of the 150 papers. The full review process is shown in the following figure:
 
 <!-- Figure: review process (to be added) -->
+
+![Screening pipeline](plots/screening_pipeline.svg "Screening pipeline")
 
 ## Dataset
 
@@ -72,3 +70,11 @@ Operationalization of reproducibility and research reporting indicators, with re
 
 \* Post-hoc variables excluded from the inter-rater agreement assessment.
 n/a: the result in non-binary/not interval. Refer to the table corpus sizes for the description of metric variables.
+
+## Requirements
+To install the dependencies needed to run the notebooks:
+
+  ```bash
+  pip install -r requirements.txt
+  ```
+Os version used for the analysis is Linux 7.3.6-3-cachyos, Python version = 3.14.10.
