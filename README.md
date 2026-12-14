@@ -34,8 +34,8 @@ Operationalization of reproducibility and research reporting indicators, with re
 |---|---|---|
 | **Human annotation** | | |
 | Annotation study | Use of human data labeling | 52 / 110 (47%) |
-| Corpus size | Size of the annotated corpus | 53 annotation corpora; size values not in the summary table |
-| Evaluation size | Sample size for agreement assessment | 40 / 53 corpora (75%) |
+| Corpus size | Size of the annotated corpus | 53 annotation corpora; |
+| Evaluation size reported | Sample size for agreement assessment | 40 / 53 corpora (75%) |
 | Agreement reported | Reporting of inter-rater agreement | 36 / 52 (69%) |
 | Agreement metric | Metric used to quantify agreement | example: Cohen's Kappa |
 | Demographics reported | Reporting of annotator demographics | 6 / 52 (11%) |
