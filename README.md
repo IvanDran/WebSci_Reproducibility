@@ -24,7 +24,7 @@ We screened all WebSci papers from 2022 to 2026 and developed annotation guideli
 
 <!-- Figure: review process (to be added) -->
 
-![alt text](plots/screening_pipeline.pdf "Screening pipeline")
+pdftocairo -svg plots/screening_pipeline.pdf plots/screening_pipeline.svg
 
 ## Dataset
 
