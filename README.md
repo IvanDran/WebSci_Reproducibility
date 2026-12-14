@@ -24,6 +24,8 @@ We screened all WebSci papers from 2022 to 2026 and developed annotation guideli
 
 <!-- Figure: review process (to be added) -->
 
+![alt text](plots/screening_pipeline.pdf "Screening pipeline")
+
 ## Dataset
 
 Our dataset includes 110 human-annotated observations across 32 reproducibility variables. The variables, their operationalization, and the results of our study are summarized in the following table.
